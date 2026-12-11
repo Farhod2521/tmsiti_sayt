@@ -10,11 +10,11 @@ import { useRouter } from "next/router";
 import { menuData } from "@/components/menu/menu-data";
 import MenuItem from "@/components/menu/menu-item";
 import { useSettingsStore } from "@/store";
+import useTheme from "@/hooks/useTheme";
 import { config } from "@/config";
 import {
   ArrowRightIcon,
   ChevronDownIcon,
-  SearchIcon,
 } from "@/components/icons/home";
 
 const findMenu = (title) => menuData.find((item) => item.title === title);
@@ -116,12 +116,26 @@ const LangSelect = () => {
   );
 };
 
+// Kunduzgi / tungi ko'rinish tugmasi uchun ikonkalar
+const SunIcon = (props) => (
+  <svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={1.8} strokeLinecap={"round"} {...props}>
+    <circle cx={"12"} cy={"12"} r={"4.2"} />
+    <path d={"M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"} />
+  </svg>
+);
+const MoonIcon = (props) => (
+  <svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={1.8} strokeLinejoin={"round"} {...props}>
+    <path d={"M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"} />
+  </svg>
+);
+
 const HomeHeader = () => {
   const router = useRouter();
   const active = getActiveId(get(router, "asPath", "/").split(/[?#]/)[0]);
   const { t } = useTranslation();
   const [openMenu, setOpenMenu] = useState(false);
   const [openDropdownMenu, setOpenDropdownMenu] = useState(null);
+  const { dark, toggle: toggleTheme } = useTheme();
 
   return (
     <header
@@ -211,15 +225,18 @@ const HomeHeader = () => {
         </nav>
 
         <div className={"flex items-center gap-x-3"}>
-          <Link
-            href={"/shnq"}
-            aria-label={"search"}
+          {/* Kunduzgi / tungi ko'rinish (qidiruv tugmasi o'rnida) */}
+          <button
+            type={"button"}
+            onClick={toggleTheme}
+            aria-label={dark ? "Kunduzgi ko'rinish" : "Tungi ko'rinish"}
+            title={dark ? "Kunduzgi ko'rinish" : "Tungi ko'rinish"}
             className={
-              "hidden md:flex w-[50px] h-[50px] rounded-full bg-[#EAF1FF] text-[#0B1A4F] items-center justify-center hover:bg-[#DCE7FF] transition-colors"
+              "w-[46px] h-[46px] lg:w-[50px] lg:h-[50px] rounded-full bg-[#EAF1FF] text-[#0B1A4F] flex items-center justify-center hover:bg-[#DCE7FF] transition-colors"
             }
           >
-            <SearchIcon className={"w-5 h-5"} />
-          </Link>
+            {dark ? <SunIcon className={"w-5 h-5"} /> : <MoonIcon className={"w-5 h-5"} />}
+          </button>
           <div className={"hidden md:block"}>
             <LangSelect />
           </div>

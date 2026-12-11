@@ -11,6 +11,7 @@ import Menu from "@/components/menu";
 import ContentLoader from "@/components/loader/content-loader";
 import { config } from "@/config";
 import { displayCode, displayText, trimTitle } from "@/utils/translit";
+import { withDarkColorVars } from "@/utils/dark-colors";
 import SuggestionModal from "./suggestion-modal";
 import {
   CalendarIcon,
@@ -43,7 +44,8 @@ const FONT_DEFAULT = 17;
 const cardShadow = "shadow-[0_8px_30px_rgba(16,42,116,0.06)]";
 const card = clsx("bg-white rounded-[18px] border border-[#EEF2FA]", cardShadow);
 
-const withMedia = (html = "") => html.split("{{MEDIA}}").join(MEDIA_URL);
+// {{MEDIA}} -> media manzili; inline ranglarga tungi mavzu muqobili qo'shiladi (utils/dark-colors.js)
+const withMedia = (html = "") => withDarkColorVars(html.split("{{MEDIA}}").join(MEDIA_URL));
 
 // Word (.docx) dan yuklangan hujjat: har bir blokda Word formatlari (em da) — hujjat Word'dagidek ko'rinadi.
 // lex.uz dan kelgan hujjatlarda "fmt" yo'q — ular lex.uz uslubida chiqadi.

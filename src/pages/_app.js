@@ -1,4 +1,6 @@
 import "@/styles/globals.css";
+import "@/styles/dark-theme.generated.css";
+import "@/styles/dark-overrides.css";
 import { Hydrate, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { Toaster } from "react-hot-toast";

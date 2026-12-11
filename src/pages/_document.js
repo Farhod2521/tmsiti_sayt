@@ -4,6 +4,13 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
+        {/* Tungi mavzu: saqlangan tanlov sahifa chizilishidan oldin qo'llanadi (oq "miltillash" bo'lmasin).
+            Kalit — hooks/useTheme.js dagi THEME_KEY bilan bir xil. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("site-theme")==="dark")document.documentElement.classList.add("theme-dark")}catch(e){}`,
+          }}
+        />
         <link
           rel="preconnect"
           href="https://fonts.googleapis.com"

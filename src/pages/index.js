@@ -238,7 +238,7 @@ export default function Home() {
           />
           <div
             className={
-              "absolute inset-0 bg-white/70 md:bg-transparent md:bg-gradient-to-r md:from-white/60 md:via-white/10 md:to-transparent"
+              "home-hero-overlay absolute inset-0 bg-white/70 md:bg-transparent md:bg-gradient-to-r md:from-white/60 md:via-white/10 md:to-transparent"
             }
           />
           <div

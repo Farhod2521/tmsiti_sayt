@@ -1,0 +1,81 @@
+/*
+  Tungi (dark) mavzu — qo'lda yozilgan tuzatishlar.
+  Rang klasslarining asosiy qismi dark-theme.generated.css da (node scripts/gen-dark-theme.js).
+  Bu yerda: Tailwind klassi bo'lmagan joylar (globals.css, hujjat matni), hero rasmlari va avtomatik
+  hisob yetarli bo'lmagan joylar. Bu fayl generated dan keyin ulanadi — shu sababli ustun turadi.
+  Hammasi @media screen ichida: chop etishda (Chop etish) sahifa doim kunduzgi ranglarda chiqadi.
+*/
+
+@media screen {
+  html.theme-dark {
+    color-scheme: dark; /* brauzerning o'z elementlari (input, select, scrollbar) ham to'q */
+    background-color: #0a1226;
+  }
+  html.theme-dark body {
+    background-color: #0a1226;
+    color: #c5cee6;
+  }
+  html.theme-dark ::-webkit-scrollbar-track { background: #0f1830; border-color: #1c2742; }
+  html.theme-dark ::-webkit-scrollbar-thumb { background: #2a3858; }
+
+  /* Fon klassi berilmagan input/select: color-scheme: dark da brauzer ularga kulrang fon beradi — kartochka rangiga moslanadi */
+  html.theme-dark :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select):not([class*="bg-"]) {
+    background-color: #0d1630;
+  }
+
+  /* Mavzu almashganda silliq o'tish (faqat ranglar) */
+  html.theme-transition,
+  html.theme-transition * {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+  }
+
+  /* Hero rasmlari (bosh sahifa va bo'limlar): rasm xiraytiriladi, ustidagi oq parda — to'q */
+  html.theme-dark img[src*="homepage-back"] { filter: brightness(0.62) saturate(0.9); }
+  html.theme-dark .home-hero-overlay { background-color: rgb(10 18 38 / 0.72); }
+  @media (min-width: 768px) {
+    html.theme-dark .home-hero-overlay {
+      background-color: transparent;
+      background-image: linear-gradient(to right, rgb(10 18 38 / 0.88), rgb(10 18 38 / 0.45), rgb(10 18 38 / 0));
+    }
+  }
+
+  /* Qidiruvda topilgan so'z (sariq fon) — ustidagi matn to'q bo'lishi kerak */
+  html.theme-dark mark { color: #1a1505; }
+
+  /* Word hujjatlaridagi inline ranglar: tungi muqobili utils/dark-colors.js da qo'shiladi (--dkc/--dkb/--dkbr) */
+  html.theme-dark [style*="--dkc:"] { color: var(--dkc) !important; }
+  html.theme-dark [style*="--dkb:"] { background: var(--dkb) !important; }
+  html.theme-dark [style*="--dkbr:"] { border-color: var(--dkbr) !important; }
+
+  /* globals.css dagi oq bloklar */
+  html.theme-dark .bottom-sheet { background-color: #111b33; }
+
+  /* SHNQ / qonun matni (document-view, .lex-doc) */
+  html.theme-dark .lex-doc { color: #d3dbef; }
+  html.theme-dark .lex-doc.word-doc { color: #e5e7eb; }
+  html.theme-dark .lex-doc .lex-flash { background-color: #3a3214; }
+  html.theme-dark .lex-doc .lex-block:hover { background-color: #16223d; }
+  html.theme-dark .lex-doc .lex-dots { background: #1a2747; color: #7fa6ff; border-color: #2b3c63; box-shadow: none; }
+  html.theme-dark .lex-doc .lex-dots:hover { background: #22304f; }
+  html.theme-dark .lex-doc .lex-menu { background: #111b33; border-color: #22304f; box-shadow: 0 12px 32px rgb(0 0 0 / 0.45); }
+  html.theme-dark .lex-doc .lex-menu button { color: #e8eefb; }
+  html.theme-dark .lex-doc .lex-menu button:hover { background: #1a2747; }
+  html.theme-dark .lex-doc .lex-p.title,
+  html.theme-dark .lex-doc .lex-p.banner,
+  html.theme-dark .lex-doc .lex-h { color: #9db8ff; }
+  html.theme-dark .lex-doc .lex-h.lvl1 { background: #1a2747; color: #7fa6ff; }
+  html.theme-dark .lex-doc.word-doc .lex-h.word { background: none; color: inherit; }
+  html.theme-dark .lex-doc .lex-p.small,
+  html.theme-dark .lex-doc .lex-p.source { color: #a3b0cf; }
+  html.theme-dark .lex-doc .lex-p.comment { color: #e29be2; }
+  html.theme-dark .lex-doc .lex-p.footnote { color: #7fd1a8; }
+  html.theme-dark .lex-doc .lex-note,
+  html.theme-dark .lex-doc .lex-note a { color: #ff9a9a; }
+  html.theme-dark .lex-doc .lex-prev-link { color: #4fd1a0; }
+  html.theme-dark .lex-doc .lex-prev-box { background: #2a2410; }
+  html.theme-dark .lex-doc .lex-removed { background: #2a1414; border-color: #7a3a3a; }
+  html.theme-dark .lex-doc td,
+  html.theme-dark .lex-doc th,
+  html.theme-dark .lex-doc.word-doc .lex-pagebreak { border-color: #33415f; }
+  html.theme-dark .lex-doc a { color: #4fc3cf; }
+}
