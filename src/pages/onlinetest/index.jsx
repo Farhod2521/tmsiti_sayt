@@ -627,7 +627,7 @@ const Index = () => {
           <>
             <div
               className={"absolute inset-0 bg-cover bg-center opacity-60"}
-              style={{ backgroundImage: "url(/images/homepage-back.png)" }}
+              style={{ backgroundImage: "url(/images/homepage-back-winter.png?v=1)" }}
               aria-hidden={"true"}
             />
             <div className={"absolute inset-0 bg-gradient-to-r from-white/30 via-white/90 to-white/30"} aria-hidden={"true"} />
@@ -646,7 +646,7 @@ const Index = () => {
             <div className="relative overflow-hidden rounded-[24px] border border-[#E3EAF7] bg-[#F3F7FD] shadow-[0_12px_40px_rgba(16,42,116,0.08)] min-h-[520px]">
               <div
                 className="absolute inset-0 bg-no-repeat bg-cover opacity-90"
-                style={{ backgroundImage: "url(/images/homepage-back.png)", backgroundPosition: "88% center" }}
+                style={{ backgroundImage: "url(/images/homepage-back-winter.png?v=1)", backgroundPosition: "88% center" }}
                 aria-hidden="true"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#F5F8FE] via-[#F5F8FE]/95 to-[#F5F8FE]/40" aria-hidden="true" />

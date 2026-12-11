@@ -14,4 +14,5 @@ export const KEYS = {
   buildingRegulations: "buildingRegulations",
   shnqSubsystems: "shnqSubsystems",
   reference: "reference",
+  methodicalGuides: "methodicalGuides",
 };

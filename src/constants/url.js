@@ -13,4 +13,6 @@ export const URLS = {
   buildingRegulations: "reglament/qurilish/",
   shnqSubsystems: "shnk/subsystem/",
   reference: "malumotnoma/",
+  // Django (config.BASE_MAIN_API)
+  methodicalGuides: "metodik/",
 };

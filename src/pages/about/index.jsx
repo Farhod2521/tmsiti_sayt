@@ -186,7 +186,7 @@ const About = () => {
         {/* HERO */}
         <section className={"relative overflow-hidden"}>
           <Image
-            src={"/images/homepage-back.png?v=2"}
+            src={"/images/homepage-back-winter.png?v=1"}
             unoptimized
             alt={""}
             fill

@@ -226,7 +226,7 @@ export default function Home() {
           }
         >
           <Image
-            src={"/images/homepage-back.png?v=2"}
+            src={"/images/homepage-back-winter.png?v=1"}
             unoptimized
             alt={"TMSITI"}
             fill
@@ -281,10 +281,19 @@ export default function Home() {
                 <AnimatePresence initial={false}>
                   <motion.span
                     key={`${i18n.language}-${phraseIndex}`}
+                    // Eski ibora 0.2s da to'liq yo'qoladi, yangisi shundan keyin chiqadi —
+                    // shunda ikki matn hech qachon ustma-ust ko'rinmaydi.
                     initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -18 }}
-                    transition={{ duration: 0.45, ease: "easeOut" }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.4, delay: 0.22, ease: "easeOut" },
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: -18,
+                      transition: { duration: 0.2, ease: "easeIn" },
+                    }}
                     className={"[grid-area:1/1] lg:whitespace-nowrap"}
                   >
                     {heroPhrases[phraseIndex % heroPhrases.length]}
@@ -417,7 +426,7 @@ export default function Home() {
                       "w-[50px] h-[50px] rounded-full border-2 border-white bg-cover shadow-md"
                     }
                     style={{
-                      backgroundImage: "url(/images/homepage-back.png?v=2)",
+                      backgroundImage: "url(/images/homepage-back-winter.png?v=1)",
                       backgroundSize: "600%",
                       backgroundPosition: pos,
                     }}

@@ -10,6 +10,7 @@ import i18n from "@/services/i18n";
 import { useSettingsStore } from "@/store";
 import { config } from "@/config";
 import { initAnalytics, trackPageView } from "@/services/analytics";
+import Snowfall from "@/components/snowfall";
 
 // Saqlangan tilni (settings store) i18next bilan sinxronlaydi
 const LanguageSync = () => {
@@ -52,6 +53,7 @@ export default function App({
         <AnalyticsTracker />
         <NextNProgress height={5} color={"#1890FF"} />
         <Component {...pageProps} />
+        <Snowfall />
         <ReactQueryDevtools initialIsOpen={false} />
         <Toaster />
       </Hydrate>

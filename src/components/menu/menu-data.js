@@ -83,11 +83,16 @@ export const menuData = [
       },
       {
         id: 7,
+        title: "methodical_guides",
+        url: "/methodical-guides",
+      },
+      {
+        id: 8,
         title: "reference",
         url: "/reference",
       },
       {
-        id: 8,
+        id: 9,
         title: "laws_section",
         url: "/qonunlar",
       },
