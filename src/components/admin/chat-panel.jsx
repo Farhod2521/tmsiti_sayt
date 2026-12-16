@@ -105,15 +105,7 @@ const ChatPanel = ({ client, event, connected }) => {
     }
   }, [event, loadMessages]);
 
-  // WebSocket ulanmagan bo'lsa — ro'yxat va ochiq yozishma har 10 soniyada yangilanadi
-  useEffect(() => {
-    if (connected) return undefined;
-    const timer = setInterval(() => {
-      loadRooms();
-      if (selectedRef.current) loadMessages(selectedRef.current);
-    }, 10000);
-    return () => clearInterval(timer);
-  }, [connected, loadRooms, loadMessages]);
+  // O'zidan o'zi yangilanmaydi — yangi xabarlar tepadagi "Yangilash" tugmasi bilan yuklanadi
 
   useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
@@ -159,10 +151,12 @@ const ChatPanel = ({ client, event, connected }) => {
         <div className={"p-3 border-b border-[#EEF2FA]"}>
           <div className={"flex items-center justify-between mb-2 px-1"}>
             <p className={"text-[15px] font-bold"}>Yozishmalar</p>
-            <span className={clsx("flex items-center gap-1.5 text-[12px]", connected ? "text-[#1E9E62]" : "text-[#B7791F]")}>
-              <span className={clsx("w-2 h-2 rounded-full", connected ? "bg-[#22C55E]" : "bg-[#F5B000]")} />
-              {connected ? "Real vaqtda" : "Ulanmoqda..."}
-            </span>
+            {connected && (
+              <span className={"flex items-center gap-1.5 text-[12px] text-[#1E9E62]"}>
+                <span className={"w-2 h-2 rounded-full bg-[#22C55E]"} />
+                Real vaqtda
+              </span>
+            )}
           </div>
           <div className={"relative"}>
             <SearchIcon className={"w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8A95B0]"} />

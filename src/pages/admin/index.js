@@ -459,6 +459,9 @@ const duration = (from, to) => {
   return m ? `${m} daq ${sec % 60} s` : `${sec} s`;
 };
 
+// Real vaqt (WebSocket) yangilanishlari. false — admin panel o'zidan o'zi yangilanmaydi.
+const LIVE_UPDATES = false;
+
 const LexSyncPanel = ({ client, onOpenDoc }) => {
   const [state, setState] = useState(null);
   const [scope, setScope] = useState("all");
@@ -477,7 +480,11 @@ const LexSyncPanel = ({ client, onOpenDoc }) => {
   const running = !!state?.running;
   useEffect(() => {
     load();
-    const timer = setInterval(load, running ? 2000 : 15000);
+  }, [load]);
+  // Faqat import ishlayotgan paytda jarayon kuzatiladi; qolgan payt — tepadagi "Yangilash" tugmasi bilan
+  useEffect(() => {
+    if (!running) return undefined;
+    const timer = setInterval(load, 2000);
     return () => clearInterval(timer);
   }, [load, running]);
 
@@ -771,14 +778,15 @@ const Dashboard = ({ token, user, onLogout }) => {
       .catch(() => {});
   }, [client]);
 
+  // O'zidan o'zi yangilanmaydi: faqat ochilganda va tepadagi "Yangilash" tugmasi bosilganda
   useEffect(() => {
     loadBadges();
-    const timer = setInterval(loadBadges, 60000);
-    return () => clearInterval(timer);
   }, [loadBadges]);
+  const [refreshKey, setRefreshKey] = useState(0);
 
-  // Real vaqt: yangi chat xabarlari va takliflar (token birinchi xabarda yuboriladi)
+  // Real vaqt (WebSocket) o'chirilgan — yoqish uchun LIVE_UPDATES = true
   const liveConnected = useLiveSocket("admin/chat/", {
+    enabled: LIVE_UPDATES,
     onOpen: (socket) => socket.send(JSON.stringify({ type: "auth", token })),
     onEvent: (data) => {
       setLiveEvent({ ...data, at: Date.now() });
@@ -863,6 +871,13 @@ const Dashboard = ({ token, user, onLogout }) => {
   const refreshAll = () => {
     loadDoc();
     loadList();
+  };
+
+  // Tepadagi "Yangilash" tugmasi: badge'lar + joriy bo'lim ma'lumotlari qayta yuklanadi
+  const refreshNow = () => {
+    loadBadges();
+    if (tab === "docs") refreshAll();
+    else setRefreshKey((k) => k + 1);
   };
 
   const summary = list?.summary || {};
@@ -954,23 +969,30 @@ const Dashboard = ({ token, user, onLogout }) => {
             <p className={"text-[18px] font-extrabold leading-tight truncate"}>{section.label}</p>
             <p className={"text-[12px] text-[#5B6788] truncate"}>{section.hint}</p>
           </div>
-          <span className={clsx("hidden sm:flex items-center gap-2 h-9 px-3 rounded-full text-[12px] font-medium", liveConnected ? "bg-[#E6F6EC] text-[#1E9E62]" : "bg-[#FFF6DB] text-[#9A6B00]")}>
-            <span className={clsx("w-2 h-2 rounded-full", liveConnected ? "bg-[#22C55E]" : "bg-[#F5B000]")} />
-            {liveConnected ? "Onlayn" : "Ulanmoqda..."}
-          </span>
+          <button
+            type={"button"}
+            onClick={refreshNow}
+            className={"flex items-center gap-2 h-9 px-3 rounded-full text-[13px] font-medium bg-[#E8F0FE] text-[#1D5BE8] hover:bg-[#DCE7FD] transition-colors"}
+          >
+            <svg viewBox={"0 0 24 24"} className={"w-4 h-4"} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
+              <path d={"M21 12a9 9 0 1 1-2.64-6.36"} />
+              <path d={"M21 3v6h-6"} />
+            </svg>
+            <span className={"hidden sm:inline"}>Yangilash</span>
+          </button>
         </div>
       </header>
 
       <main className={"px-4 lg:px-8 py-6"}>
-        {tab === "stats" && <AnalyticsDashboard client={client} />}
+        {tab === "stats" && <AnalyticsDashboard key={refreshKey} client={client} />}
 
-        {tab === "chat" && <ChatPanel client={client} event={liveEvent} connected={liveConnected} />}
+        {tab === "chat" && <ChatPanel key={refreshKey} client={client} event={liveEvent} connected={liveConnected} />}
 
-        {tab === "suggestions" && <SuggestionsPanel client={client} event={liveEvent} onChanged={loadBadges} />}
+        {tab === "suggestions" && <SuggestionsPanel key={refreshKey} client={client} event={liveEvent} onChanged={loadBadges} />}
 
-        {tab === "coverage" && <CoveragePanel client={client} onOpenDoc={openDoc} />}
+        {tab === "coverage" && <CoveragePanel key={refreshKey} client={client} onOpenDoc={openDoc} />}
 
-        {VISIBLE_TABS.includes("lex") && tab === "lex" && <LexSyncPanel client={client} onOpenDoc={openDoc} />}
+        {VISIBLE_TABS.includes("lex") && tab === "lex" && <LexSyncPanel key={refreshKey} client={client} onOpenDoc={openDoc} />}
 
         {VISIBLE_TABS.includes("docs") && tab === "docs" && (
         <>
