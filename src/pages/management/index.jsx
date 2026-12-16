@@ -54,7 +54,7 @@ const Photo = ({ item, className }) => {
   return (
     <div
       className={clsx(
-        "leader-photo relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#DCE8FA] via-[#EEF4FD] to-[#CFDFF7]",
+        "relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#DCE8FA] via-[#EEF4FD] to-[#CFDFF7]",
         className
       )}
     >

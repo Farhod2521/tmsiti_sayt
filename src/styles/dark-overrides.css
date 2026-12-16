@@ -32,8 +32,9 @@
   /* Hero rasmlari (bosh sahifa va bo'limlar): rasm xiraytiriladi, ustidagi oq parda — to'q */
   html.theme-dark img[src*="homepage-back"] { filter: brightness(0.62) saturate(0.9); }
 
-  /* Rahbariyat rasmlari: kunduzi multiply bilan fonga qo'shiladi; tunda to'q fon rasmni qoraytirib yubormasin */
-  html.theme-dark .leader-photo img { mix-blend-mode: normal; }
+  /* Xodim rasmlari (Rahbariyat, Tarkibiy bo'linmalar): kunduzi multiply bilan fonga qo'shiladi;
+     tunda to'q fon rasmni qoraytirib yubormasin */
+  html.theme-dark .mix-blend-multiply { mix-blend-mode: normal; }
   html.theme-dark .home-hero-overlay { background-color: rgb(10 18 38 / 0.72); }
   @media (min-width: 768px) {
     html.theme-dark .home-hero-overlay {
