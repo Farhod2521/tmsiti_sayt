@@ -113,15 +113,29 @@ const InfoItem = ({ Icon, label, children, large }) => (
   </div>
 );
 
+// Rahbariyat uchun yagona telefon raqami (direktor va o'rinbosarlarda bir xil)
+const LEADERSHIP_PHONE = "+998 55 900-00-59";
+
 const ContactInfo = ({ item, large }) => {
   const { t } = useTranslation();
   const { day, time } = getReception(item);
+  const phoneNumber = LEADERSHIP_PHONE;
   return (
     <div className={"flex flex-wrap gap-x-10 gap-y-4"}>
       {(day || time) && (
-        <InfoItem Icon={PhoneIcon} label={t("receptionDays")} large={large}>
+        <InfoItem Icon={CalendarIcon} label={t("receptionDays")} large={large}>
           {day && <p>{day}</p>}
           {time && <p>{time}</p>}
+        </InfoItem>
+      )}
+      {phoneNumber && (
+        <InfoItem Icon={PhoneIcon} label={t("phone")} large={large}>
+          <a
+            href={`tel:${String(phoneNumber).replace(/[^\d+]/g, "")}`}
+            className={"text-[#0B1A4F] hover:text-[#1D5BE8] whitespace-nowrap"}
+          >
+            {phoneNumber}
+          </a>
         </InfoItem>
       )}
       {get(item, "worker_email") && (
@@ -142,7 +156,6 @@ const ContactInfo = ({ item, large }) => {
 const Details = ({ item }) => {
   const { t } = useTranslation();
   const rows = [
-    { label: t("phone"), value: get(item, "worker_phone") },
     { label: t("bachelor"), value: get(item, "worker_bachelor") },
     { label: t("master"), value: get(item, "worker_master") },
     {
@@ -159,18 +172,13 @@ const Details = ({ item }) => {
         "mt-4 rounded-[12px] bg-[#F6F9FF] border border-[#E6EDFB] px-4 py-3 space-y-2 text-[14px] overflow-hidden"
       }
     >
+      {rows.length === 0 && (
+        <p className={"text-[#5B6788]"}>Qo&apos;shimcha ma&apos;lumot kiritilmagan.</p>
+      )}
       {rows.map((row) => (
         <div key={row.label} className={"flex flex-wrap gap-x-2"}>
           <dt className={"text-[#5B6788]"}>{row.label}:</dt>
-          <dd className={"font-medium text-[#0B1A4F]"}>
-            {row.label === t("phone") ? (
-              <a href={`tel:${row.value.replace(/[^\d+]/g, "")}`}>
-                {row.value}
-              </a>
-            ) : (
-              row.value
-            )}
-          </dd>
+          <dd className={"font-medium text-[#0B1A4F]"}>{row.value}</dd>
         </div>
       ))}
     </motion.dl>

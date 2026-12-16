@@ -89,5 +89,7 @@
     "news_label": "Latest news",
     "news_title": "Our latest news",
     "discussions_label": "Public discussion"
-  }
+  },
+  "ERROR": "Something went wrong. Please try again.",
+  "SUCCESS": "Done successfully"
 }

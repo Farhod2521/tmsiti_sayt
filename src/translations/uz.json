@@ -90,5 +90,7 @@
     "news_label": "So‘nggi yangiliklar",
     "news_title": "Eng so‘nggi yangiliklar",
     "discussions_label": "Jamoatchilik muhokamasi"
-  }
+  },
+  "ERROR": "Xatolik yuz berdi. Qaytadan urinib ko'ring.",
+  "SUCCESS": "Muvaffaqiyatli bajarildi"
 }

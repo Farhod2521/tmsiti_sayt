@@ -70,7 +70,6 @@ const Index = () => {
   const lang = i18n.language;
   const { data, isLoading, isError } = useQuery([KEYS.methodicalGuides], fetchGuides, {
     staleTime: 5 * 60 * 1000,
-    onError: () => toast.error(t("ERROR")),
   });
 
   const [search, setSearch] = useState("");
