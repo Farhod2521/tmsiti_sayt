@@ -1,5 +1,5 @@
 /* AVTOMATIK YARATILGAN — qo'lda tahrirlamang. Qayta yaratish: npm run dark-theme (node scripts/gen-dark-theme.js)
-   431 ta rang klassi. Qo'lda tuzatishlar: dark-overrides.css */
+   424 ta rang klassi. Qo'lda tuzatishlar: dark-overrides.css */
 
 @media screen {
   html.theme-dark .\[\&_mark\]\:bg-\[\#FFE58F\] mark { background-color: #ffe58f; }
@@ -16,7 +16,6 @@
   html.theme-dark .bg-\[\#0B1A4F\]\/50 { background-color: rgb(11 26 79 / 0.5); }
   html.theme-dark .bg-\[\#0B2A6E\]\/80 { background-color: rgb(11 42 110 / 0.8); }
   html.theme-dark .bg-\[\#0D5BF2\] { background-color: #0d5bf2; }
-  html.theme-dark .bg-\[\#0F172A\] { background-color: #0f172a; }
   html.theme-dark .bg-\[\#102C79\] { background-color: #102c79; }
   html.theme-dark .bg-\[\#16A34A\] { background-color: #16a34a; }
   html.theme-dark .bg-\[\#173A8F\] { background-color: #173a8f; }
@@ -185,7 +184,6 @@
   html.theme-dark .border-white\/10 { border-color: rgb(36 45 66 / 0.1); }
   html.theme-dark .border-white\/60 { border-color: rgb(36 45 66 / 0.6); }
   html.theme-dark .divide-\[\#E6ECF6\] > :not([hidden]) ~ :not([hidden]) { border-color: #2c3646; }
-  html.theme-dark .divide-\[\#EEF2FA\] > :not([hidden]) ~ :not([hidden]) { border-color: #283246; }
   html.theme-dark .divide-\[\#F1F4FA\] > :not([hidden]) ~ :not([hidden]) { border-color: #293243; }
   html.theme-dark .fill-\[\#1D5BE8\] { fill: #6c94f0; }
   html.theme-dark .from-\[\#102C79\] { --tw-gradient-from: #102c79 var(--tw-gradient-from-position); --tw-gradient-to: rgb(16 44 121 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
@@ -253,7 +251,6 @@
   html.theme-dark .text-\[\#7A5A00\] { color: #ebe6d6; }
   html.theme-dark .text-\[\#7C5CE0\] { color: #b3a1ed; }
   html.theme-dark .text-\[\#7C8BB0\] { color: #7383ab; }
-  html.theme-dark .text-\[\#86EFAC\] { color: #9cf2bb; }
   html.theme-dark .text-\[\#8A95B0\] { color: #7986a5; }
   html.theme-dark .text-\[\#9CC1FF\] { color: #6885b6; }
   html.theme-dark .text-\[\#A9AFC5\] { color: #7982a5; }
@@ -270,7 +267,6 @@
   html.theme-dark .text-\[\#C93C68\] { color: #dc809d; }
   html.theme-dark .text-\[\#C9620E\] { color: #f19b55; }
   html.theme-dark .text-\[\#C9D3EA\] { color: #c9d3ea; }
-  html.theme-dark .text-\[\#CBD5E1\] { color: #718cad; }
   html.theme-dark .text-\[\#D6336C\] { color: #e57ba0; }
   html.theme-dark .text-\[\#D93B3B\] { color: #e78484; }
   html.theme-dark .text-\[\#D99A00\] { color: #f1c455; }
@@ -281,8 +277,6 @@
   html.theme-dark .text-\[\#F0692A\] { color: #f4a37c; }
   html.theme-dark .text-\[\#F08A24\] { color: #f4b577; }
   html.theme-dark .text-\[\#F5B400\] { color: #f2c95a; }
-  html.theme-dark .text-\[\#FCA5A5\] { color: #b66868; }
-  html.theme-dark .text-\[\#FDE68A\] { color: #f7e497; }
   html.theme-dark .text-\[\#FF8A8D\] { color: #f7979a; }
   html.theme-dark .text-\[\#fff\] { color: #ffffff; }
   html.theme-dark .text-black { color: #e8e9ee; }
@@ -365,7 +359,6 @@
   html.theme-dark .hover\:bg-\[\#1A4DC2\]:hover { background-color: #1a4dc2; }
   html.theme-dark .hover\:bg-\[\#1D5BE8\]:hover { background-color: #1d5be8; }
   html.theme-dark .hover\:bg-\[\#1E56D8\]:hover { background-color: #1e56d8; }
-  html.theme-dark .hover\:bg-\[\#DCE7FD\]:hover { background-color: #1a2a4b; }
   html.theme-dark .hover\:bg-\[\#DCE7FF\]:hover { background-color: #16284d; }
   html.theme-dark .hover\:bg-\[\#E4EEFF\]:hover { background-color: #15294a; }
   html.theme-dark .hover\:bg-\[\#E8EDF7\]:hover { background-color: #242c3d; }

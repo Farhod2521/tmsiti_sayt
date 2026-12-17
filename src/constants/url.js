@@ -15,4 +15,5 @@ export const URLS = {
   reference: "malumotnoma/",
   // Django (config.BASE_MAIN_API)
   methodicalGuides: "metodik/",
+  constructiveCatalog: "katalog/",
 };

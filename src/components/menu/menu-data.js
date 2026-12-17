@@ -92,6 +92,11 @@ export const menuData = [
         url: "/reference",
       },
       {
+        id: 10,
+        title: "constructive_catalog",
+        url: "/constructive-catalog",
+      },
+      {
         id: 9,
         title: "laws_section",
         url: "/qonunlar",

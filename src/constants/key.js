@@ -15,4 +15,5 @@ export const KEYS = {
   shnqSubsystems: "shnqSubsystems",
   reference: "reference",
   methodicalGuides: "methodicalGuides",
+  constructiveCatalog: "constructiveCatalog",
 };
