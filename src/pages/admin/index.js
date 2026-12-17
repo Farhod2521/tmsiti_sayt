@@ -10,6 +10,7 @@ import AnalyticsDashboard from "@/components/analytics/dashboard";
 import ChatPanel from "@/components/admin/chat-panel";
 import SuggestionsPanel from "@/components/admin/suggestions-panel";
 import CoveragePanel from "@/components/admin/coverage-panel";
+import CertificatesPanel from "@/components/admin/certificates-panel";
 import { useLiveSocket } from "@/utils/live-socket";
 import {
   ChartBoxIcon,
@@ -20,6 +21,7 @@ import {
   ExternalLinkIcon,
   EyeIcon,
   FileTextIcon,
+  GraduationIcon,
   HistoryIcon,
   LockIcon,
   LogoutIcon,
@@ -732,6 +734,7 @@ const SECTIONS = [
   { id: "coverage", label: "Hujjatlar holati", hint: "Qaysi SHNQ matn ko'rinishida, qaysilari faqat PDF bilan ochiladi", Icon: DatabaseIcon },
   { id: "docs", label: "Hujjatlarni yuklash", hint: "SHNQ matnlari va tahrirlarini yuklash", Icon: FileTextIcon },
   { id: "lex", label: "lex.uz import", hint: "Hujjatlarni lex.uz dan avtomatik yuklash", Icon: RefreshUpIcon },
+  { id: "certificates", label: "Sertifikatlar", hint: "Malaka oshirish sertifikatlari — belgilanganlarini ZIP qilib yuklash", Icon: GraduationIcon },
 ];
 const VISIBLE_TABS = SECTIONS.map((s) => s.id);
 
@@ -993,6 +996,8 @@ const Dashboard = ({ token, user, onLogout }) => {
         {tab === "coverage" && <CoveragePanel key={refreshKey} client={client} onOpenDoc={openDoc} />}
 
         {VISIBLE_TABS.includes("lex") && tab === "lex" && <LexSyncPanel key={refreshKey} client={client} onOpenDoc={openDoc} />}
+
+        {tab === "certificates" && <CertificatesPanel key={refreshKey} client={client} />}
 
         {VISIBLE_TABS.includes("docs") && tab === "docs" && (
         <>

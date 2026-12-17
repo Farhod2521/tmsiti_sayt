@@ -1,5 +1,5 @@
 /* AVTOMATIK YARATILGAN — qo'lda tahrirlamang. Qayta yaratish: npm run dark-theme (node scripts/gen-dark-theme.js)
-   429 ta rang klassi. Qo'lda tuzatishlar: dark-overrides.css */
+   431 ta rang klassi. Qo'lda tuzatishlar: dark-overrides.css */
 
 @media screen {
   html.theme-dark .\[\&_mark\]\:bg-\[\#FFE58F\] mark { background-color: #ffe58f; }
@@ -84,7 +84,6 @@
   html.theme-dark .bg-\[\#F4F6FB\] { background-color: #212737; }
   html.theme-dark .bg-\[\#F4F7FC\] { background-color: #1e2839; }
   html.theme-dark .bg-\[\#F4F8FA\] { background-color: #213037; }
-  html.theme-dark .bg-\[\#F5B000\] { background-color: #f5b000; }
   html.theme-dark .bg-\[\#F5F6F9\] { background-color: #1f273a; }
   html.theme-dark .bg-\[\#f5f7fd\] { background-color: #0a1226; }
   html.theme-dark .bg-\[\#F6F9FF\] { background-color: #0a1226; }
@@ -164,6 +163,7 @@
   html.theme-dark .border-\[\#EEF1F6\] { border-color: #2c3543; }
   html.theme-dark .border-\[\#EEF2FA\] { border-color: #283246; }
   html.theme-dark .border-\[\#F1F4FA\] { border-color: #293243; }
+  html.theme-dark .border-\[\#F3C5C7\] { border-color: #542a2c; }
   html.theme-dark .border-\[\#F4F6FB\] { border-color: #293042; }
   html.theme-dark .border-\[\#F5C2C2\] { border-color: #562929; }
   html.theme-dark .border-\[\#F5DC8A\] { border-color: #f6e098; }
@@ -255,14 +255,12 @@
   html.theme-dark .text-\[\#7C8BB0\] { color: #7383ab; }
   html.theme-dark .text-\[\#86EFAC\] { color: #9cf2bb; }
   html.theme-dark .text-\[\#8A95B0\] { color: #7986a5; }
-  html.theme-dark .text-\[\#9A6B00\] { color: #f1c255; }
   html.theme-dark .text-\[\#9CC1FF\] { color: #6885b6; }
   html.theme-dark .text-\[\#A9AFC5\] { color: #7982a5; }
   html.theme-dark .text-\[\#B42318\] { color: #e9675d; }
   html.theme-dark .text-\[\#B45309\] { color: #f19955; }
   html.theme-dark .text-\[\#B5335C\] { color: #d77090; }
   html.theme-dark .text-\[\#B5590C\] { color: #f19c55; }
-  html.theme-dark .text-\[\#B7791F\] { color: #e4af62; }
   html.theme-dark .text-\[\#B78100\] { color: #f1c355; }
   html.theme-dark .text-\[\#B8C0D0\] { color: #7887a6; }
   html.theme-dark .text-\[\#B8C6E6\] { color: #687fb6; }
@@ -361,15 +359,19 @@
   html.theme-dark .hover\:bg-\[\#0B2263\]:hover { background-color: #0b2263; }
   html.theme-dark .hover\:bg-\[\#1641A6\]:hover { background-color: #1641a6; }
   html.theme-dark .hover\:bg-\[\#173FA0\]:hover { background-color: #173fa0; }
+  html.theme-dark .hover\:bg-\[\#1749C4\]:hover { background-color: #1749c4; }
   html.theme-dark .hover\:bg-\[\#174BC2\]:hover { background-color: #174bc2; }
   html.theme-dark .hover\:bg-\[\#174FD0\]:hover { background-color: #174fd0; }
   html.theme-dark .hover\:bg-\[\#1A4DC2\]:hover { background-color: #1a4dc2; }
   html.theme-dark .hover\:bg-\[\#1D5BE8\]:hover { background-color: #1d5be8; }
   html.theme-dark .hover\:bg-\[\#1E56D8\]:hover { background-color: #1e56d8; }
+  html.theme-dark .hover\:bg-\[\#DCE7FD\]:hover { background-color: #1a2a4b; }
   html.theme-dark .hover\:bg-\[\#DCE7FF\]:hover { background-color: #16284d; }
   html.theme-dark .hover\:bg-\[\#E4EEFF\]:hover { background-color: #15294a; }
   html.theme-dark .hover\:bg-\[\#E8EDF7\]:hover { background-color: #242c3d; }
+  html.theme-dark .hover\:bg-\[\#E8F0FE\]:hover { background-color: #172846; }
   html.theme-dark .hover\:bg-\[\#EAF1FF\]:hover { background-color: #152547; }
+  html.theme-dark .hover\:bg-\[\#EEF2FA\]:hover { background-color: #20293c; }
   html.theme-dark .hover\:bg-\[\#EEF4FF\]:hover { background-color: #142545; }
   html.theme-dark .hover\:bg-\[\#F1F4FA\]:hover { background-color: #212939; }
   html.theme-dark .hover\:bg-\[\#F1F5FD\]:hover { background-color: #1a263f; }
