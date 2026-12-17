@@ -5,26 +5,20 @@ import toast from "react-hot-toast";
 import { CloseIcon, DownloadIcon, ExternalLinkIcon, SearchIcon } from "@/components/icons/docs";
 import { makeZip, safeFileName } from "@/utils/zip-store";
 import { searchNorm } from "@/utils/translit";
+import { config } from "@/config";
 
 // Admin panel -> Sertifikatlar: malaka oshirish sertifikatlari jadvali.
 // Belgilangan odamlarning sertifikatlari PDF ko'rinishida bitta ZIP faylga yig'ib yuklanadi.
-// Ro'yxat: GET /api/shnq-admin/certificates/ (?refresh=1 — ad.tmsiti.uz dan qayta yig'ish)
-// PDF: brauzer to'g'ridan-to'g'ri ad.tmsiti.uz dan oladi (CORS ochiq) va ZIP ni shu yerda yasaydi.
+// Ro'yxat: GET /api/shnq-admin/certificates/ (bazadan, Certificate modeli)
+// PDF: GET /api/shnq-admin/certificates/<n>/pdf/ — o'z backendimiz generatsiya qiladi (cert_generator.py).
 
 const card = "bg-white rounded-[18px] border border-[#EEF2FA] shadow-[0_8px_30px_rgba(16,42,116,0.06)]";
 const input =
   "w-full h-[44px] px-4 rounded-[12px] border border-[#DCE3F0] text-[14px] text-[#0B1A4F] placeholder:text-[#8A95B0] outline-none focus:border-[#1D5BE8] focus:ring-4 focus:ring-[#1D5BE8]/10 transition bg-white";
 
-const PARALLEL = 3; // sertifikatlar serveri ko'p parallel so'rovni ko'tarmaydi — ko'paytirmang
+const PARALLEL = 3; // bir vaqtda shuncha PDF olinadi
 
 const errorText = (err, fallback) => err?.response?.data?.detail || (err?.response ? fallback : "Server bilan aloqa yo'q");
-
-const formatTime = (iso) => {
-  if (!iso) return "";
-  const d = new Date(iso);
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
 
 const RefreshIcon = ({ className }) => (
   <svg viewBox={"0 0 24 24"} className={className} fill={"none"} stroke={"currentColor"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"}>
@@ -50,7 +44,7 @@ const Checkbox = ({ checked, indeterminate, onChange, label }) => {
   );
 };
 
-const CertificatesPanel = ({ client }) => {
+const CertificatesPanel = ({ client, token }) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
@@ -107,7 +101,8 @@ const CertificatesPanel = ({ client }) => {
       return next;
     });
 
-  const pdfUrl = (number) => `${data?.pdf_base}/${number}/?type=pdf`;
+  // PDF o'z backendimizda generatsiya qilinadi — token query orqali beriladi (fetch va <a href> uchun ham)
+  const pdfUrl = (number) => `${config.BASE_MAIN_API}shnq-admin/certificates/${number}/pdf/?t=${encodeURIComponent(token || "")}`;
 
   const downloadZip = async () => {
     const list = [...selected].map((n) => byNumber.get(n)).filter(Boolean);
@@ -127,6 +122,7 @@ const CertificatesPanel = ({ client }) => {
           const res = await fetch(pdfUrl(item.number));
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const bytes = new Uint8Array(await res.arrayBuffer());
+          if (bytes[0] !== 0x25 || bytes[1] !== 0x50) throw new Error("PDF emas");
           files.push({ name: `${safeFileName(`${item.number} - ${item.full_name || "sertifikat"}`)}.pdf`, data: bytes, number: item.number });
         } catch (e) {
           failed.push(item);
@@ -144,13 +140,13 @@ const CertificatesPanel = ({ client }) => {
     }
     if (!files.length) {
       setProgress(null);
-      toast.error("Sertifikatlarni yuklab bo'lmadi. Sertifikatlar serveri javob bermayapti.");
+      toast.error("Sertifikatlarni yuklab bo'lmadi.");
       return;
     }
 
     files.sort((a, b) => a.number.localeCompare(b.number));
     if (failed.length) {
-      const text = `Quyidagi sertifikatlarni yuklab bo'lmadi (server xato berdi):\r\n\r\n${failed
+      const text = `Quyidagi sertifikatlarni yuklab bo'lmadi:\r\n\r\n${failed
         .map((x) => `${x.number} - ${x.full_name}`)
         .join("\r\n")}\r\n`;
       files.push({ name: "yuklanmaganlar.txt", data: new TextEncoder().encode(`﻿${text}`) });
@@ -176,12 +172,11 @@ const CertificatesPanel = ({ client }) => {
   return (
     <div className={"space-y-5"}>
       {/* Yuqori statistika */}
-      <div className={"grid grid-cols-2 lg:grid-cols-4 gap-3"}>
+      <div className={"grid grid-cols-2 lg:grid-cols-3 gap-3"}>
         {[
           ["Jami sertifikatlar", items.length, "text-[#0B1A4F]"],
           ["Kurslar", courses.length, "text-[#1D5BE8]"],
           ["Belgilangan", selected.size, "text-[#1E9E62]"],
-          ["Serverda xato beradi", data?.broken?.length ?? 0, "text-[#E5484D]"],
         ].map(([label, value, cls]) => (
           <div key={label} className={clsx(card, "p-4")}>
             <p className={clsx("text-[22px] font-extrabold leading-tight", cls)}>{data ? value : "—"}</p>
@@ -214,11 +209,11 @@ const CertificatesPanel = ({ client }) => {
             type={"button"}
             onClick={() => load(true)}
             disabled={loading || busy}
-            title={"Sertifikatlar serveridan ro'yxatni qaytadan yig'ish"}
+            title={"Bazadan ro'yxatni qaytadan o'qish"}
             className={"h-[44px] px-4 rounded-[12px] border border-[#DCE3F0] text-[14px] font-medium text-[#0B1A4F] hover:border-[#1D5BE8] hover:text-[#1D5BE8] disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap transition-colors"}
           >
             <RefreshIcon className={clsx("w-4 h-4", loading && "animate-spin")} />
-            {loading ? "Yig'ilmoqda..." : "Ro'yxatni yangilash"}
+            {loading ? "Yuklanmoqda..." : "Ro'yxatni yangilash"}
           </button>
         </div>
 
@@ -232,7 +227,6 @@ const CertificatesPanel = ({ client }) => {
             ) : (
               "Yuklab olish uchun jadvaldan odamlarni belgilang"
             )}
-            {data?.scanned_at && <span className={"ml-3 text-[12px] text-[#8A95B0]"}>Ro'yxat: {formatTime(data.scanned_at)}</span>}
           </p>
           {selected.size > 0 && !busy && (
             <button
@@ -353,22 +347,13 @@ const CertificatesPanel = ({ client }) => {
           {!rows.length && (
             <div className={"py-16 text-center text-[#5B6788]"}>
               {loading && !data
-                ? "Ro'yxat sertifikatlar serveridan yig'ilmoqda — bu 10–20 soniya olishi mumkin..."
+                ? "Ro'yxat yuklanmoqda..."
                 : data
                 ? "Hech narsa topilmadi"
                 : "Ro'yxat yuklanmadi"}
             </div>
           )}
         </div>
-
-        {data?.broken?.length > 0 && (
-          <details className={"px-4 py-3 border-t border-[#EEF2FA] text-[13px] text-[#5B6788]"}>
-            <summary className={"cursor-pointer select-none"}>
-              {data.broken.length} ta sertifikat raqami mavjud, lekin sertifikatlar serveri ularni ochishda xato beradi (jadvalga kiritilmadi)
-            </summary>
-            <p className={"mt-2 font-mono text-[12px] leading-[1.7] break-words"}>{data.broken.join(", ")}</p>
-          </details>
-        )}
       </div>
     </div>
   );

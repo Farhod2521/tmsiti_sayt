@@ -4,8 +4,10 @@ import { useRouter } from "next/router";
 import toast from "react-hot-toast";
 import Main from "@/layouts/main";
 import Menu from "@/components/menu";
+import { config } from "@/config";
 
-const API = "https://ad.tmsiti.uz/api/v1/appeal/generate-certificate";
+// Sertifikat endi o'z backendimizda generatsiya qilinadi (Django: cert_generator.py)
+const API = `${config.BASE_MAIN_API}certificate`;
 
 // Shablon (sert2.png) ichidagi QR joylashuvi — backend certifikat.py dagi QR_BOX bilan bir xil
 const TPL_W = 1055;
@@ -45,13 +47,13 @@ const CertificatePage = () => {
   const [imgError, setImgError] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
 
-  const imgUrl = id ? `${API}/${id}/` : null;
-  const pdfUrl = id ? `${API}/${id}/?type=pdf` : null;
+  const imgUrl = id ? `${API}/${id}/png/` : null;
+  const pdfUrl = id ? `${API}/${id}/pdf/` : null;
 
   useEffect(() => {
     if (!id) return;
     setStatus("loading");
-    fetch(`${API}/${id}/?type=json`)
+    fetch(`${API}/${id}/`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((json) => {
         setData(json);
