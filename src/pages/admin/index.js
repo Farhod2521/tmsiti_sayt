@@ -669,7 +669,7 @@ const Dashboard = ({ token, user, onLogout }) => {
 
         {tab === "coverage" && <CoveragePanel client={client} onOpenDoc={openDoc} />}
 
-        {tab === "certificates" && <CertificatesPanel client={client} token={token} />}
+        {tab === "certificates" && <CertificatesPanel client={client} />}
 
         {VISIBLE_TABS.includes("docs") && tab === "docs" && (
         <>

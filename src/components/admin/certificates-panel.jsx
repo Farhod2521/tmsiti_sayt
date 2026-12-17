@@ -44,7 +44,7 @@ const Checkbox = ({ checked, indeterminate, onChange, label }) => {
   );
 };
 
-const CertificatesPanel = ({ client, token }) => {
+const CertificatesPanel = ({ client }) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
@@ -101,8 +101,8 @@ const CertificatesPanel = ({ client, token }) => {
       return next;
     });
 
-  // PDF o'z backendimizda generatsiya qilinadi — token query orqali beriladi (fetch va <a href> uchun ham)
-  const pdfUrl = (number) => `${config.BASE_MAIN_API}shnq-admin/certificates/${number}/pdf/?t=${encodeURIComponent(token || "")}`;
+  // PDF ommaviy manzildan olinadi (token kerak emas) — generatsiya o'z backendimizda
+  const pdfUrl = (number) => `${config.BASE_MAIN_API}certificate/${number}/pdf/`;
 
   const downloadZip = async () => {
     const list = [...selected].map((n) => byNumber.get(n)).filter(Boolean);
