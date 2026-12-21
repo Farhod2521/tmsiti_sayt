@@ -231,7 +231,27 @@ input[type='file']{
 .lex-doc table { border-collapse: collapse; width: 100%; font-size: .88em; line-height: 1.45; margin: .4em 0; }
 .lex-doc td, .lex-doc th { border: 1px solid #CBD5E1; padding: .35em .5em; vertical-align: top; }
 .lex-doc td p, .lex-doc th p { margin: 0; text-indent: 0; }
-.lex-doc .lex-table-wrap { overflow-x: auto; margin: 0 0 .8em; }
+.lex-doc .lex-table-wrap { margin: 0 0 .8em; }
+/* Keng jadval: o'z scroll oynasi (pastki scrollbar doim ko'rinadi), zoom va to'liq ekran paneli — table-block.jsx */
+.lex-doc .lex-table-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.lex-doc .lex-table-wrap.is-wide .lex-table-scroll { overflow: auto; max-height: 80vh; border: 1px solid #E2E8F5; border-radius: 8px; }
+.lex-doc .lex-table-wrap.is-wide table { margin: 0; }
+.lex-doc .lex-table-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 6px; font-size: 13px; line-height: 1; }
+.lex-doc .lex-table-bar button { min-width: 30px; height: 30px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid #D9E1F2; border-radius: 8px; background: #fff; color: #1E2B5A; cursor: pointer; font-size: 14px; }
+.lex-doc .lex-table-bar button:hover:not(:disabled) { background: #F0F4FF; border-color: #B9C6E6; }
+.lex-doc .lex-table-bar button:disabled { opacity: .4; cursor: default; }
+.lex-doc .lex-table-bar .lex-table-zoom { min-width: 54px; font-variant-numeric: tabular-nums; font-size: 13px; }
+.lex-doc .lex-table-hint { color: #6B7A99; font-size: 12px; margin-left: 4px; }
+.lex-doc .lex-table-wrap.is-full { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 12px; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
+.lex-doc .lex-table-wrap.is-full:not(.is-overlay) { position: static; width: 100%; height: 100%; }
+.lex-doc .lex-table-wrap.is-full .lex-table-scroll { flex: 1; max-height: none; min-height: 0; overflow: auto; }
+@media (max-width: 639px) {
+  .lex-doc .lex-table-label, .lex-doc .lex-table-hint { display: none; }
+}
+@media print {
+  .lex-doc .lex-table-scroll { overflow: visible !important; max-height: none !important; border: 0 !important; }
+  .lex-doc .lex-table-zoombox { zoom: 1 !important; }
+}
 .lex-doc img { max-width: 100%; height: auto; display: inline-block; vertical-align: middle; }
 .lex-doc a { color: #0E7C86; }
 .lex-doc a:hover { text-decoration: underline; }

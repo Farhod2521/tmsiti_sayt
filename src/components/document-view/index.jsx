@@ -13,6 +13,7 @@ import { config } from "@/config";
 import { displayCode, displayText, trimTitle } from "@/utils/translit";
 import { withDarkColorVars } from "@/utils/dark-colors";
 import SuggestionModal from "./suggestion-modal";
+import TableBlock from "./table-block";
 import {
   CalendarIcon,
   ChevronDownIcon,
@@ -354,6 +355,13 @@ const DocumentView = ({ kind = "shnq" }) => {
     window.open(url, "_blank", "noopener");
   };
 
+  // Word: server tayyorlagan .docx — sahifaga sig'maydigan keng jadvallar albom (landscape) sahifada
+  const downloadWord = (ed) => {
+    if (!ed?.id) return;
+    if (kind === "shnq") axios.post(`${API}shnq/${id}/download/`).catch(() => {});
+    window.location.href = `${API}${kind === "law" ? "laws" : "shnq"}/editions/${ed.id}/word/`;
+  };
+
   const togglePrev = (blockId) =>
     setOpenPrev((prev) => ({ ...prev, [blockId]: !prev[blockId] }));
 
@@ -453,7 +461,11 @@ const DocumentView = ({ kind = "shnq" }) => {
       );
     } else if (block.t === "table") {
       body = (
-        <div className={"lex-table-wrap"} style={block.fmt && block.fmt.mt ? { marginTop: `${block.fmt.mt}em` } : undefined} dangerouslySetInnerHTML={{ __html: withMedia(block.html) }} />
+        <TableBlock
+          html={withMedia(block.html)}
+          lang={docLang}
+          style={block.fmt && block.fmt.mt ? { marginTop: `${block.fmt.mt}em` } : undefined}
+        />
       );
     } else {
       body = (
@@ -819,7 +831,7 @@ const DocumentView = ({ kind = "shnq" }) => {
                       </button>
                     )}
                     {edition?.file && (
-                      <button type={"button"} onClick={() => download(edition.file)} className={clsx("h-9 px-4 rounded-[10px] text-[13px] font-semibold flex items-center gap-2", pdfName ? "bg-[#EEF4FF] text-[#1D5BE8] hover:bg-[#DCE7FF]" : "bg-[#1D5BE8] text-white hover:bg-[#174FD0]")}>
+                      <button type={"button"} onClick={() => downloadWord(edition)} className={clsx("h-9 px-4 rounded-[10px] text-[13px] font-semibold flex items-center gap-2", pdfName ? "bg-[#EEF4FF] text-[#1D5BE8] hover:bg-[#DCE7FF]" : "bg-[#1D5BE8] text-white hover:bg-[#174FD0]")}>
                         <DownloadIcon className={"w-4 h-4"} /> Word yuklab olish
                       </button>
                     )}

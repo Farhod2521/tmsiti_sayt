@@ -82,4 +82,9 @@
   html.theme-dark .lex-doc th,
   html.theme-dark .lex-doc.word-doc .lex-pagebreak { border-color: #33415f; }
   html.theme-dark .lex-doc a { color: #4fc3cf; }
+  html.theme-dark .lex-doc .lex-table-wrap.is-wide .lex-table-scroll { border-color: #33415f; }
+  html.theme-dark .lex-doc .lex-table-wrap.is-full { background: #0f1a33; }
+  html.theme-dark .lex-doc .lex-table-bar button { background: #16233f; border-color: #33456e; color: #dbe4ff; }
+  html.theme-dark .lex-doc .lex-table-bar button:hover:not(:disabled) { background: #1f3058; border-color: #4a5f8f; }
+  html.theme-dark .lex-doc .lex-table-hint { color: #8d9bbd; }
 }
