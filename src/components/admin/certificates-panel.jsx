@@ -94,6 +94,26 @@ const CertificatesPanel = ({ client }) => {
       return next;
     });
 
+  // Raqam oralig'i bo'yicha belgilash: 350 – 497 => 000350 ... 000497
+  const [rangeFrom, setRangeFrom] = useState("");
+  const [rangeTo, setRangeTo] = useState("");
+  const selectRange = (e) => {
+    e?.preventDefault();
+    let from = parseInt(rangeFrom, 10);
+    let to = parseInt(rangeTo, 10);
+    if (Number.isNaN(from) && Number.isNaN(to)) return toast.error("Oraliqni kiriting, masalan: 350 – 497");
+    if (Number.isNaN(from)) from = to;
+    if (Number.isNaN(to)) to = from;
+    if (from > to) [from, to] = [to, from];
+    const found = items.filter((x) => {
+      const n = parseInt(x.number, 10);
+      return !Number.isNaN(n) && n >= from && n <= to;
+    });
+    if (!found.length) return toast.error(`${from} – ${to} oralig'ida sertifikat topilmadi`);
+    setSelected(new Set(found.map((x) => x.number)));
+    toast.success(`${found.length} ta sertifikat belgilandi (${from} – ${to})`);
+  };
+
   const toggleAll = () =>
     setSelected((prev) => {
       const next = new Set(prev);
@@ -145,6 +165,25 @@ const CertificatesPanel = ({ client }) => {
     }
 
     files.sort((a, b) => a.number.localeCompare(b.number));
+    const pdfCount = files.length;
+
+    // Barcha PDF larni bitta faylga birlashtirish: full_350_497.pdf
+    setProgress({ done: list.length, total: list.length, failed: failed.length, merging: true });
+    try {
+      const { PDFDocument } = await import("pdf-lib");
+      const merged = await PDFDocument.create();
+      for (const f of files) {
+        const src = await PDFDocument.load(f.data, { ignoreEncryption: true });
+        const pages = await merged.copyPages(src, src.getPageIndices());
+        pages.forEach((p) => merged.addPage(p));
+      }
+      const nums = files.map((f) => parseInt(f.number, 10)).filter((n) => !Number.isNaN(n));
+      const fullName = nums.length ? `full_${Math.min(...nums)}_${Math.max(...nums)}.pdf` : "full.pdf";
+      files.unshift({ name: fullName, data: await merged.save() });
+    } catch (e) {
+      toast.error("Umumiy PDF ni birlashtirib bo'lmadi — alohida fayllar yuklanadi");
+    }
+
     if (failed.length) {
       const text = `Quyidagi sertifikatlarni yuklab bo'lmadi:\r\n\r\n${failed
         .map((x) => `${x.number} - ${x.full_name}`)
@@ -155,7 +194,7 @@ const CertificatesPanel = ({ client }) => {
     const blob = makeZip(files);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `sertifikatlar_${new Date().toISOString().slice(0, 10)}_${files.length - (failed.length ? 1 : 0)}ta.zip`;
+    a.download = `sertifikatlar_${new Date().toISOString().slice(0, 10)}_${pdfCount}ta.zip`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -163,7 +202,7 @@ const CertificatesPanel = ({ client }) => {
     setProgress(null);
 
     if (failed.length) toast.error(`${failed.length} ta sertifikat yuklanmadi — ro'yxati ZIP ichida (yuklanmaganlar.txt)`, { duration: 6000 });
-    else toast.success(`${files.length} ta sertifikat yuklab olindi`);
+    else toast.success(`${pdfCount} ta sertifikat yuklab olindi`);
   };
 
   const busy = !!progress;
@@ -228,6 +267,33 @@ const CertificatesPanel = ({ client }) => {
               "Yuklab olish uchun jadvaldan odamlarni belgilang"
             )}
           </p>
+          <form onSubmit={selectRange} className={"flex items-center gap-2"}>
+            <span className={"text-[13px] text-[#5B6788] whitespace-nowrap"}>Raqam oralig'i:</span>
+            <input
+              value={rangeFrom}
+              onChange={(e) => setRangeFrom(e.target.value.replace(/\D/g, ""))}
+              placeholder={"350"}
+              inputMode={"numeric"}
+              disabled={busy}
+              className={clsx(input, "!h-10 !w-[90px] !px-3 font-mono")}
+            />
+            <span className={"text-[#8A95B0]"}>–</span>
+            <input
+              value={rangeTo}
+              onChange={(e) => setRangeTo(e.target.value.replace(/\D/g, ""))}
+              placeholder={"497"}
+              inputMode={"numeric"}
+              disabled={busy}
+              className={clsx(input, "!h-10 !w-[90px] !px-3 font-mono")}
+            />
+            <button
+              type={"submit"}
+              disabled={busy || !items.length}
+              className={"h-10 px-3 rounded-[10px] border border-[#1D5BE8] text-[13px] font-semibold text-[#1D5BE8] hover:bg-[#E8F0FE] disabled:opacity-40 whitespace-nowrap"}
+            >
+              Belgilash
+            </button>
+          </form>
           {selected.size > 0 && !busy && (
             <button
               type={"button"}
@@ -242,7 +308,7 @@ const CertificatesPanel = ({ client }) => {
               <div className={"flex-1"}>
                 <div className={"flex justify-between text-[12px] text-[#5B6788] mb-1"}>
                   <span>
-                    Yuklanmoqda: {progress.done} / {progress.total}
+                    {progress.merging ? "PDF lar birlashtirilmoqda..." : `Yuklanmoqda: ${progress.done} / ${progress.total}`}
                     {progress.failed > 0 && <span className={"text-[#E5484D]"}> · {progress.failed} ta xato</span>}
                   </span>
                   <span className={"font-semibold text-[#1D5BE8]"}>{percent}%</span>
